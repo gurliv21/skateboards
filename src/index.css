@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.bg-texture{
+  background-image: url("/bg-texture.webp");
+  background-size: 720px 460px;
+  background-repeat: repeat;
+  background-position: center;
+}
+
+
+.vertical-btn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transform: rotate(0deg);
+}
+
+/* Outer shape (zigzag shadow effect) */
+.vertical-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 90%,
+    5% 95%,
+    10% 90%,
+    15% 95%,
+    20% 90%,
+    25% 95%,
+    30% 90%,
+    35% 95%,
+    40% 90%,
+    45% 95%,
+    50% 90%,
+    55% 95%,
+    60% 90%,
+    65% 95%,
+    70% 90%,
+    75% 95%,
+    80% 90%,
+    85% 95%,
+    90% 90%,
+    95% 95%,
+    100% 90%,
+    100% 100%,
+    0 100%
+  );
+  z-index: 0;
+  transform: translate(5px, 5px);
+}
+
+/* Inner red part */
+.vertical-btn-inner {
+  position: relative;
+  background: #ff3b3b;
+  color: black;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-family: 'Arial Black', sans-serif;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 90%,
+    10% 95%,
+    20% 90%,
+    30% 95%,
+    40% 90%,
+    50% 95%,
+    60% 90%,
+    70% 95%,
+    80% 90%,
+    90% 95%,
+    100% 90%,
+    100% 100%,
+    0 100%
+  );
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.vertical-btn-inner:hover {
+  background: #ff5f00;
+  transform: translateY(-6px);
+}
+
+/* Icon styling */
+.vertical-btn-icon {
+  margin-bottom: 8px;
+}
+
+/* Vertical text */
+.vertical-btn-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
