@@ -22,9 +22,8 @@ export default {
         "brand-gray": "#fffdf9",
       },
       fontFamily: {
-        sans: ["var(--font-bowlby-sc)"],
-        mono: ["var(--font-dm-mono)"],
-      },
+bowlby: ['"Bowlby One SC"', 'sans-serif'],
+},
     },
   },
   plugins: [

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "isolatedModules": true,
+
+    // 🟦 Allow both JS and TS
+    "allowJs": true,
+    "checkJs": false,
+
+    // 🟦 Required for Matter.js default import
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    "jsx": "react-jsx",
+    "strict": false
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

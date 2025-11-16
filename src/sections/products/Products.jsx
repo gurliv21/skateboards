@@ -27,7 +27,7 @@ const HORIZONTAL_LINE_CLASSES =
 
   return (
 <Bounded className='bg-texture bg-brand-gray text-zinc-800'>
-    <Heading className='font-extrabold text-center'>LATEST DROP</Heading>
+    <Heading className=' text-center' size='xl'>LATEST DROP</Heading>
     <p className='text-center mt-2 text-xl text-zinc-600'>Grab our freshest designs before they sell out!
 </p>
 <div className='grid lg:grid-cols-4 sm:grid-cols-2  '>
@@ -44,7 +44,7 @@ const HORIZONTAL_LINE_CLASSES =
       </div>
                   <div className=' overflow-hidden '>
                           <Scribble color={pro.color} className='absolute  top-0 h-[85%] w-full left-0' />
-      <img src={pro.image} className='w-[68%] origin-top mx-auto my-6 transition-transform ease-in-out duration-500 group-hover:scale-150 '/>
+      <img src={pro.image} className='w-[68%]  origin-top mx-auto my-6 transition-transform ease-in-out duration-500 group-hover:scale-150 '/>
 
       </div>
             <HorizontalLine className={HORIZONTAL_LINE_CLASSES} />

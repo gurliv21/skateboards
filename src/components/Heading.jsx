@@ -11,9 +11,9 @@ function Heading({
   return (
 <Comp
     className={clsx(
-      "font-sans uppercase",
+      "font-bowlby uppercase",
       size === "xl" && "~text-4xl/8xl",
-      size === "lg" && "~text-7xl/8xl",
+      size === "lg" && "~text-6xl/7xl",
       size === "md" && "~text-3xl/5xl",
       size === "sm" && "~text-2xl/4xl",
       size === "xs" && "~text-lg/xl",
