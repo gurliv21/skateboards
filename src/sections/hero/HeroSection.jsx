@@ -17,7 +17,7 @@ function HeroSection() {
       <Header/>
       <div>
                         <Heading className={'font-extrabold mt-6'}>ESCAPE THE <br/>CUL-DE-SAC</Heading>
-                        <div className='relative h-[70vh] flex justify-center items-center' >
+                        <div className='relative h-[60vh] flex justify-center items-center' >
                           <WideLogo className='opacity-20 mix-blend-multiply text-brand-purple absolute ' />
                           <WavyPath className='absolute'/>
                         <Three className='absolute inset-0'/>
