@@ -35,7 +35,7 @@ const MASK_CLASSES =
   "[mask-image:url(/video-mask.png)] [mask-mode:alpha] [mask-position:center_center] [mask-repeat:no-repeat] [mask-size:100%_auto] ";
   return (
     <Bounded className='bg-texture bg-zinc-900  '>
-        <div className='relative aspect-video h-[90vh]'>
+        <div className='relative aspect-video '>
           <div
           className={clsx(
             MASK_CLASSES,
@@ -54,7 +54,7 @@ const MASK_CLASSES =
             "bg-white absolute inset-0 ~translate-x-1/2 ~-translate-y-1/3"
           )}
         />
-        <div className=' '>
+        <div className='relative h-full insert-0 '>
           <div className={clsx('h-full w-full relative ' ,MASK_CLASSES)} ref={containerRef}>
 
               {isInView && (

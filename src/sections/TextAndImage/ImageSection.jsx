@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import img1 from '/guy-1.png'
 import img2 from '/guy-2.png'
 import img3 from '/guy-3.png'
@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { useGSAP } from "@gsap/react";
+import ParallaxImage from './ParallaxImage'
 
 gsap.registerPlugin(ScrollTrigger,ScrollSmoother);
 
@@ -23,9 +24,13 @@ const cards=[
     {id:4,title:"FUELING THE NEXT GENERATION" ,bg:"bg-brand-lime",line:"We’re committed to supporting young skaters and DIY projects, giving back to the communities that keep skateboarding alive and evolving.",image:img4}
 ]
 
+const topMap = ["top-0", "top-[50px]", "top-[100px]", "top-[150px]"];
+
+
 function ImageSection() {
     const containerRef = useRef(null)
     const cardRef = useRef([])
+    const [Fixed, setFixed] = useState(true)
 
     useGSAP(function(){
         const cards = cardRef.current;
@@ -41,26 +46,24 @@ function ImageSection() {
 cards.forEach((card, i) => {
   ScrollTrigger.create({
     trigger: card,
-    start: `top top+=${i * 50}`, 
-    endTrigger: cards[3],
-    end: "bottom bottom",
-    pin: true,
-    pinSpacing: false,
-    scrub: true,
-    markers: false,
+    // start: `top top+=${i * 50}`, 
+    // endTrigger: cards[3],
+    // end: "bottom bottom" ,
+    // pin: true,
+    // pinSpacing: false,
+    // scrub: true,
+    // markers: false,
+    onEnter:(()=>setFixed(true),console.log(Fixed))
   });
 });
     })
 
 
-useEffect(() => {
-  console.log(cardRef)
-}, [cardRef])
 
   return (
-   <div className='  'ref={containerRef}>
+   <div className=' 'ref={containerRef}>
              {cards.map((c,index)=>(
-                <div className={` bg-texture ${c.bg} px-6 lg:px-0`} key={c.id} ref={(el)=>cardRef.current[index]=el}>
+                <div className={`  bg-texture ${c.bg} px-6 lg:px-0  sticky ${topMap[index]}`} key={c.id} ref={(el)=>cardRef.current[index]=el}>
                      <div className='mx-auto w-full max-w-6xl sm:grid sm:grid-cols-2 gap-14' >
         <div className={clsx(index%2===0? "order-1":"order-2" ) }>
             <Heading className={`text-white font-extrabold mt-10 ${c.bg==='bg-blue-600'?'text-black':''}`}>{c.title}</Heading>
@@ -69,8 +72,9 @@ useEffect(() => {
         </div>
         <div className={`${index % 2 === 0 ? "order-2" : "order-1"}`}>
             <div className='relative py-6'>
-                <img src={bg}  className='h-[600px] w-auto'/>
-                <img src={c.image} className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  h-[550px] w-auto '/>
+              <ParallaxImage foregroundImage={c.image} backgroundImage={bg}/>
+                {/* <img src={bg}  className='h-[600px] w-auto'/>
+                <img src={c.image} className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  h-[550px] w-auto '/> */}
 
             </div>
 

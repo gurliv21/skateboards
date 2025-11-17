@@ -30,7 +30,7 @@ const HORIZONTAL_LINE_CLASSES =
     <Heading className=' text-center' size='xl'>LATEST DROP</Heading>
     <p className='text-center mt-2 text-xl text-zinc-600'>Grab our freshest designs before they sell out!
 </p>
-<div className='grid lg:grid-cols-4 sm:grid-cols-2  '>
+<div className='sm:grid lg:grid-cols-4 sm:grid-cols-2 flex items-center justify-center flex-col'>
   {pr.map((pro)=>(
 <div  className="group relative overflow-hidden w-full max-w-60 px-8 pt-4   m-9 " key={pro.id}>
             <VerticalLine className={clsx(VERTICAL_LINE_CLASSES, "left-4")} />
